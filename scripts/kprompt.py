@@ -2,7 +2,7 @@
 """K-Prompt catalog helper — stdlib only, read-only.
 
 Reads the public catalog API (no key, no sign-in) and prints compact rows so an
-agent does not have to pull the full 4 MB JSON into context.
+agent gets the few columns it needs instead of the whole ~114 KB list JSON.
 
     python3 scripts/kprompt.py list --free
     python3 scripts/kprompt.py list --category "Skill Set"
@@ -13,7 +13,7 @@ agent does not have to pull the full 4 MB JSON into context.
     python3 scripts/kprompt.py content ap-ai-roast-weakness   # free original, plain text
     python3 scripts/kprompt.py index          # markdown snapshot of the whole catalog
 
-Flags: --json (raw, imageUrl stripped) · --limit N · --api BASE
+Flags: --json (raw JSON; embedded base64 thumbnails dropped) · --limit N · --api BASE
 Output columns: id · price · category · output · runnable · title
 Exit codes for `content`: 0 body printed · 3 paid/locked · 4 no API body · 2 network error
 """
@@ -66,7 +66,16 @@ def get_content(prompt_id):
 
 
 def strip(p):
-    return {k: v for k, v in p.items() if k != "imageUrl"}
+    """Drop an embedded base64 thumbnail; keep a normal image URL.
+
+    The list endpoint sends imageUrl as a relative /api/v1/prompts/{id}/image path,
+    which is useful and small; the detail endpoint can still inline a base64 data URI.
+    """
+    out = dict(p)
+    u = out.get("imageUrl")
+    if isinstance(u, str) and u.startswith("data:"):
+        out.pop("imageUrl", None)
+    return out
 
 
 def is_free(p):
@@ -125,7 +134,8 @@ def apply_filters(rows, a):
 def main():
     common = argparse.ArgumentParser(add_help=False)
     common.add_argument("--api", default=DEFAULT_API)
-    common.add_argument("--json", action="store_true", help="print raw JSON (imageUrl stripped)")
+    common.add_argument("--json", action="store_true",
+                        help="print raw JSON (embedded base64 thumbnails dropped)")
     common.add_argument("--free", action="store_true", help="only free listings")
     common.add_argument("--category", help='exact category, e.g. "Skill Set"')
     common.add_argument("--out", choices=["text", "image", "text_and_image"], dest="out_type")

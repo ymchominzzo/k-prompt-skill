@@ -3,17 +3,22 @@
 Verified against the live API on **2026-12-12** (61 listings). Re-check before relying on a
 detail; the platform changes.
 
-## Three endpoints
+## Endpoints
 
 ```
 GET https://k-prompt.ai.studio/api/v1/prompts            -> { success, total, prompts: [ ... ] }
 GET https://k-prompt.ai.studio/api/v1/prompts/{id}       -> { success, prompt: { ... } }
+GET https://k-prompt.ai.studio/api/v1/prompts/{id}/image -> image/jpeg (200) | 404
 GET https://k-prompt.ai.studio/api/v1/content/{id}       -> { success, content } | 403 | 404
 ```
 
-All three are anonymous (no `Authorization`, no `x-api-key`), CORS-open
-(`access-control-allow-origin: *`), and return `application/json`. Reading is free; there is nothing
-to register.
+Payload sizes measured 2026-12-12: the **list** is **114,408 bytes** for 61 rows (~1.9 KB a row);
+a **single-listing** response is 0.9–4 KB, or ~150 KB when that id has a thumbnail still embedded as
+base64 (see `imageUrl` below); one thumbnail is ~110 KB of JPEG (666×1000).
+
+The three JSON endpoints are anonymous (no `Authorization`, no `x-api-key`), CORS-open
+(`access-control-allow-origin: *`), and return `application/json`; `/image` follows the same open
+access but returns `image/jpeg`. Reading is free; there is nothing to register.
 
 ### `/api/v1/content/{id}` — the original text
 
@@ -42,10 +47,10 @@ and the detail payload's `prompt.id` is always `""` — use the id from the URL 
 | `executionPrice` | number | **Legacy and unreliable** — mostly `0` even where the UI charges 10P. Ignore it and use the platform rule (10P single / 20P combo) |
 | `allowSingleExecution` | bool | `false` on 3 listings = no single run offered |
 | `isExecutionDisabled` | bool | `true` on 3 listings (two 3,000원 packs and the 40,000원 one) |
-| `executionSpec` | object? | Present on 29/61. Absent = treat as `text`, 10P |
-| `executionSpec.outputType` | enum | `text` (14) · `image` (11) · `text_and_image` (4) |
-| `executionSpec.textInput` | enum | `required` on all 29 today |
-| `executionSpec.imageInput` | enum | `none` (28) · `optional` (1) |
+| `executionSpec` | object? | Present on 34/61. Absent = treat as `text`, 10P |
+| `executionSpec.outputType` | enum | `text` (19) · `image` (11) · `text_and_image` (4) |
+| `executionSpec.textInput` | enum | `required` on all 34 today |
+| `executionSpec.imageInput` | enum | `none` (33) · `optional` (1) |
 | `executionSpec.useSeed` | bool | image reproducibility flag |
 | `executionSpec.imageOutputMode` | enum | `image_only` · `image_with_caption` · `image_with_in_image_text` |
 | `keywords` | string[] | Korean tags; useful for search. Sometimes empty |
@@ -60,7 +65,7 @@ and the detail payload's `prompt.id` is always `""` — use the id from the URL 
 | `isBlackbox` | bool | 1 listing; body never exposed |
 | `exposeApi` | bool | `true` everywhere |
 | `kUnit` | object? | 32/61. `{mode: creative|strict, rules:{model,license}, availability:{hasJob,hasInputs,...}}`; a few older rows use `{job,in,out,rules,steps,demo,done,fail,usage}` |
-| `imageUrl` | string? | 28/61. **26 are base64 `data:` URIs** — together ~4.15 MB of the 4.26 MB response. Strip it before putting anything in context |
+| `imageUrl` | string? | 28/61. In the **list** it is a relative path `/api/v1/prompts/{id}/image` (26 rows) or an absolute Unsplash URL (2 rows) — prepend `https://k-prompt.ai.studio` to relative values to get the JPEG. `GET /api/v1/prompts/{id}` still returns the thumbnail as a base64 `data:` URI for those ids, which is what makes that response ~150 KB. No base64 anywhere in the list |
 
 ## Detail response additions
 

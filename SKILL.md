@@ -52,8 +52,12 @@ playground. Do not invent prices, model names, or "unlimited" claims.
 There is **no server-side search or pagination**: query strings such as `?q=` are ignored and
 `?limit=`/`?page=` return all 61 rows. Filter locally.
 
-The list response is ~4 MB because 26 listings embed their thumbnail as a base64 `imageUrl`
-data URI. Never print or load it whole into context — strip the field first (recipes below).
+The list response is **light: ~114 KB for all 61 listings** (114,408 bytes, verified 2026-12-12)
+because thumbnails are now links, not embedded images. `imageUrl` is a **relative path**
+`/api/v1/prompts/{id}/image` on 26 listings (2 more point at absolute Unsplash URLs) — prepend
+`https://k-prompt.ai.studio` when you need to fetch or render it. The old ~4 MB base64 `data:`
+blob is gone from the list; it is still returned by the **single-listing** endpoint
+`GET /api/v1/prompts/{id}` (~150 KB for an id that has a thumbnail).
 Field-by-field reference: [`references/catalog-fields.md`](references/catalog-fields.md).
 
 ## Search the catalog
@@ -90,14 +94,14 @@ curl -s https://k-prompt.ai.studio/api/v1/prompts \
 Agents that only have a page-fetch tool (`web_fetch` and the like) can call the same URLs:
 
 ```
-web_fetch https://k-prompt.ai.studio/api/v1/prompts              # 4 MB — prefer the index or one id
-web_fetch https://k-prompt.ai.studio/api/v1/prompts/{id}         # one listing, small
+web_fetch https://k-prompt.ai.studio/api/v1/prompts              # ~114 KB, all 61 — fine to fetch whole
+web_fetch https://k-prompt.ai.studio/api/v1/prompts/{id}         # one listing (~150 KB if it has a thumbnail)
 ```
 
-The list JSON is large and mostly thumbnails, so with a fetch tool start from
-[`references/prompt-index.md`](references/prompt-index.md) (all 61 ids, prices and links) and confirm
-candidates one id at a time. Refresh the snapshot with `python3 scripts/kprompt.py index`; the live
-API is always authoritative.
+The list is small enough to fetch in one go, but 61 rows of Korean copy still crowd a context, so a
+fetch tool can start from [`references/prompt-index.md`](references/prompt-index.md) (all 61 ids,
+prices and links) and confirm candidates one id at a time. Refresh the snapshot with
+`python3 scripts/kprompt.py index`; the live API is always authoritative.
 
 ## Reading and handing over a listing
 
@@ -149,7 +153,8 @@ They still need to be on the platform: the run button uses their signed-in accou
 
 | Symptom | Meaning / fix |
 | --- | --- |
-| Response is ~4 MB and blows up the context | Drop `imageUrl`: the helper strips it, and the jq recipes only print the columns you ask for |
+| A response is ~150 KB and carries a base64 `imageUrl` | That is a **single-listing** response (`/api/v1/prompts/{id}`) for an id with a thumbnail — the list endpoint no longer embeds images. `kprompt.py show` drops it, and the jq recipes only print the columns you ask for |
+| You need a thumbnail | `imageUrl` is relative: `https://k-prompt.ai.studio` + `/api/v1/prompts/{id}/image` returns `image/jpeg` anonymously |
 | `content` missing in the `/api/v1/prompts/{id}` payload | Normal — the body comes from `/api/v1/content/{id}`, not from the metadata endpoints |
 | `/api/v1/content/{id}` returns 403 | Paid listing. Send the link and price; do not retry with other params or tokens |
 | `/api/v1/content/{id}` returns 404 | No server-side body (1 free listing today, stored page-side). Use the link |

@@ -76,6 +76,11 @@ curl -s https://k-prompt.ai.studio/api/v1/prompts \
 
 Every listing opens at `https://k-prompt.ai.studio/?view=prompts&promptId={id}`.
 
+The list payload is ~114 KB for all 61 listings (114,408 bytes, 2026-12-12): thumbnails arrive as an
+`imageUrl` path (`/api/v1/prompts/{id}/image`, so prefix `https://k-prompt.ai.studio`), not as
+embedded base64. Only a single-listing response (`/api/v1/prompts/{id}`) can still inline a
+thumbnail as a `data:` URI.
+
 ## Layout
 
 ```
@@ -101,7 +106,7 @@ python3 scripts/kprompt.py index > references/prompt-index.md
 That regenerates the snapshot: free listings first, then the paid ones grouped by category.
 
 Verified facts (2026-12-12): 61 listings, 15 free, output types text 46 / image 11 /
-text_and_image 4 (29 with an explicit `executionSpec`, the rest default to text at 10P).
+text_and_image 4 (34 with an explicit `executionSpec`, the rest default to text at 10P).
 
 ## Skill format notes
 
