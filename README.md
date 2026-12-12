@@ -33,17 +33,18 @@ sign-in (for points and purchases) is ever asked for.
 ### ClawHub / OpenClaw
 
 ```bash
-clawhub install <owner>/k-prompt              # once published to ClawHub
-openclaw skills install <owner>/k-prompt      # from inside OpenClaw
-# or publish this folder first:
-clawhub skill publish . --slug k-prompt --name "K-Prompt" --owner <owner>
+clawhub install @ymchominzzo/k-prompt          # ClawHub CLI
+openclaw skills install @ymchominzzo/k-prompt  # from inside OpenClaw
 ```
+
+Published: <https://clawhub.ai/ymchominzzo/skills/k-prompt> (MIT-0). To publish a new version
+from this folder: `clawhub skill publish . --slug k-prompt --name "K-Prompt" --version <semver>`
 
 ### skills.sh / skills CLI (Claude Code, Cursor, Codex, OpenCode, …)
 
 ```bash
-npx skills add <owner>/<repo>               # e.g. npx skills add ymchominzzo/k-prompt-skill
-npx skills add <owner>/<repo> --skill k-prompt -g
+npx skills add ymchominzzo/k-prompt-skill
+npx skills add ymchominzzo/k-prompt-skill --skill k-prompt -g
 ```
 
 ### Manual
