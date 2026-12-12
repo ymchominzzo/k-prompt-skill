@@ -1,13 +1,17 @@
 # K-Prompt catalog index (snapshot)
 
-Snapshot of `GET https://k-prompt.ai.studio/api/v1/prompts` — 61 listings, 10 free. The live API is always the source of truth.
+Snapshot of `GET https://k-prompt.ai.studio/api/v1/prompts` — 61 listings, 15 free. The live API is always the source of truth.
 
 Every listing opens at `https://k-prompt.ai.studio/?view=prompts&promptId=<id>`. `FREE` = original text readable and copyable at 0원; a KRW price = one-time purchase (소장); real-time execution is 10P single and 20P text+image.
 
 ## Free listings
 
+- **급식체/Z세대 말투 인스타 캡션 작성기** — 사진 분위기에 맞춰 "갓생", "오운완", "많관부" 등 최신 유행어를 적절히 섞은 센스 있는 캡션을 생성합니다.  
+  `p14` · System Prompt · text · <https://k-prompt.ai.studio/?view=prompts&promptId=p14>
 - **심리상담 및 분석, 행동교정 챗봇용 프롬프트** — 내 감정과 반복되는 행동 패턴을 판단 없이 객관적으로 정리해 주는 비의료 자기 성찰 챗봇 프롬프트입니다. ※ 안내: 본 프롬프트는 의료·임상 심리치료나 정신건강의학적 진단을 대체하지 않는 비의료 …  
   `prompt_1795556872483_gyn9xy8g9` · System Prompt · text · <https://k-prompt.ai.studio/?view=prompts&promptId=prompt_1795556872483_gyn9xy8g9>
+- **테크니컬 SEO 블로그 자동 생성 및 메타태그 최적화** — 원고 초안만 넣으면 구글 및 네이버 검색 상위 노출(SEO)에 최적화된 마크다운 블로그 글과 H1~H3 구조, JSON-LD 스키마까지 자동 생성합니다.  
+  `p10` · System Prompt · text · <https://k-prompt.ai.studio/?view=prompts&promptId=p10>
 - **PPT 기획·스토리라인·품질 검수 SkillPack** — 청중이 얻어야 할 답부터 정하고, 근거·슬라이드 흐름·시각자료를 설계한 뒤 발표자료의 논리와 품질을 점검하는 AI 에이전트 지침입니다. • 대상 사용자: 발표자료를 기획·검토하는 개인, 연구자, …  
   `prompt_1796036770702_76be6c36` · Skill Set · text · <https://k-prompt.ai.studio/?view=prompts&promptId=prompt_1796036770702_76be6c36>
 - **여행플래너** — 원하는 여행스타일에 맞게 스케쥴 만들어줌.  
@@ -26,15 +30,17 @@ Every listing opens at `https://k-prompt.ai.studio/?view=prompts&promptId=<id>`.
   `ap-iq-multiple-intelligence` · Lifestyle · text · <https://k-prompt.ai.studio/?view=prompts&promptId=ap-iq-multiple-intelligence>
 - **심리 제1원칙 소크라테스식 증류관 (Psychological Distiller)** — 날카로운 소크라테스식 질문을 통해 방어기제를 벗겨내고, 3~4회의 문답으로 당신의 가장 순수한 기저 욕망과 심리 제1원칙을 증류해 드립니다. [사용 방법: 고민이나 목표를 1~2문장으로 입력하세요]  
   `prompt_1794017291274_c6c2d248` · 라이프스타일 · text · <https://k-prompt.ai.studio/?view=prompts&promptId=prompt_1794017291274_c6c2d248>
+- **💇 [서비스/뷰티] 미용실·피부과 노쇼(No-Show) 방지 예약 확정 & 단골 리콜 알림톡** — 예약 부도(노쇼)를 90% 이상 줄여주는 정중한 예약 확정 안내와 시술 후 만족도 조사 및 30일 재방문 유도 알림톡 템플릿  
+  `service-1` · 서비스업 · text · <https://k-prompt.ai.studio/?view=prompts&promptId=service-1>
+- **인스타 스토리/피드 레이아웃 & 보정 가이드 (이미지 편집)** — 사진 한 장도 평범하지 않게! 이미지 편집 및 스토리 꾸미기 팁과 사진 보정 수치를 추천해주는 가이드입니다.  
+  `p15` · 아트 & 디자인 · text · <https://k-prompt.ai.studio/?view=prompts&promptId=p15>
+- **📚 [학원/교육] 학부모 상담 신뢰 확보 & 방학/내신 특강 수강생 모집 안내문** — 성적 고민 학부모의 핵심 우려를 체계적으로 해소하는 1:1 심층 상담 매뉴얼 및 특강 모집 표준 안내문  
+  `etc-1` · 기타 · text · <https://k-prompt.ai.studio/?view=prompts&promptId=etc-1>
 
 ## Paid and execution-only listings
 
-### System Prompt (24)
+### System Prompt (22)
 
-- **급식체/Z세대 말투 인스타 캡션 작성기** — 사진 분위기에 맞춰 "갓생", "오운완", "많관부" 등 최신 유행어를 적절히 섞은 센스 있는 캡션을 생성합니다.  
-  `p14` · 30원 · text · <https://k-prompt.ai.studio/?view=prompts&promptId=p14>
-- **테크니컬 SEO 블로그 자동 생성 및 메타태그 최적화** — 원고 초안만 넣으면 구글 및 네이버 검색 상위 노출(SEO)에 최적화된 마크다운 블로그 글과 H1~H3 구조, JSON-LD 스키마까지 자동 생성합니다.  
-  `p10` · 50원 · text · <https://k-prompt.ai.studio/?view=prompts&promptId=p10>
 - **B2B 콜드메일 & 링크드인 세일즈 카피라이팅** — 타겟 고객사 정보와 솔루션의 강점을 입력하면, 의사결정권자의 관심을 끄는 개인화된 B2B 콜드메일과 링크드인 제안 메시지를 생성합니다.  
   `p12` · 100원 · text · <https://k-prompt.ai.studio/?view=prompts&promptId=p12>
 - **[소울 #1] 프로불편러 소울 — 변명·고민·거절 3초 컷** — 무조건 내 편 들어주는 AI가 지겹다면. 변명 해체·선택지 손절·단호한 거절을 한 번에 처리하는 냉정한 참모 SOUL.md  
@@ -147,11 +153,6 @@ Every listing opens at `https://k-prompt.ai.studio/?view=prompts&promptId=<id>`.
 - **💰 [회계/세무] 소상공인 부가세·종소세 증빙 체크리스트 & 일일 손익 브리핑** — 놓치기 쉬운 적격증빙, 사업자 경비 인정 항목을 점검하고 일일 마진과 고정비를 즉시 브리핑하는 프롬프트 (※ 본 템플릿은 일반 경영 참고용이며 공식 세무 신고는 세무 전문가와 상담하세요)  
   `accounting-1` · 100원 · text · <https://k-prompt.ai.studio/?view=prompts&promptId=accounting-1>
 
-### 서비스업 (1)
-
-- **💇 [서비스/뷰티] 미용실·피부과 노쇼(No-Show) 방지 예약 확정 & 단골 리콜 알림톡** — 예약 부도(노쇼)를 90% 이상 줄여주는 정중한 예약 확정 안내와 시술 후 만족도 조사 및 30일 재방문 유도 알림톡 템플릿  
-  `service-1` · 80원 · text · <https://k-prompt.ai.studio/?view=prompts&promptId=service-1>
-
 ### 소매업 (1)
 
 - **🛍️ [소매/쇼핑몰] 스마트스토어·쿠팡 고전환 상세페이지 카피 & 반품 방어 프롬프트** — 고객의 구매 망설임을 지우고 즉각 결제로 연결하는 상세페이지 후킹 카피와 사전 교환/반품 방어 안내문 자동 생성 프롬프트  
@@ -162,20 +163,10 @@ Every listing opens at `https://k-prompt.ai.studio/?view=prompts&promptId=<id>`.
 - **비즈니스 1분 우리업장자동화: 네이버·당근·인스타 마케팅 스킬셋** — 키워드만 넣으면 네이버 블로그 SEO, 당근마켓 단골 소식, 인스타그램 감성 피드를 1타쌍피로 동시 생성하는 비즈니스 우리업장자동화 통합 스킬셋  
   `p8` · 150원 · text · <https://k-prompt.ai.studio/?view=prompts&promptId=p8>
 
-### 아트 & 디자인 (1)
-
-- **인스타 스토리/피드 레이아웃 & 보정 가이드 (이미지 편집)** — 사진 한 장도 평범하지 않게! 이미지 편집 및 스토리 꾸미기 팁과 사진 보정 수치를 추천해주는 가이드입니다.  
-  `p15` · 50원 · text · <https://k-prompt.ai.studio/?view=prompts&promptId=p15>
-
 ### Other (2)
 
 - **[연말/디자인] 글자 안 깨지는 연말 포스터 10초 공장 — 여백 예약·2색 리소그래피 5종** — AI가 망치는 목업 사진·깨진 글자·여백 부족을 프롬프트에서 차단해, 캔바에서 한글만 얹으면 끝나는 연말 포스터를 만듭니다. 사장님·모임 주최자용.  
   `prompt_1796357629342_etv6ihc7z` · 3,000원 · text_and_image · <https://k-prompt.ai.studio/?view=prompts&promptId=prompt_1796357629342_etv6ihc7z>
 - **[크리스마스/펫] 내 사진·반려동물 → 1950s 홀마크 영화포스터 & 빈티지 성냥갑 카드 개조기** — 산타모자 씌우기가 아니라, 원본 얼굴·털 무늬·목줄까지 고정한 채 1950년대 홀마크 포스터나 빈티지 성냥갑 라벨로 바꾸고 제목·카피·인쇄 여백까지 만듭니다.  
   `prompt_1796358106835_brkamq9j8` · 3,000원 · text_and_image · <https://k-prompt.ai.studio/?view=prompts&promptId=prompt_1796358106835_brkamq9j8>
-
-### 기타 (1)
-
-- **📚 [학원/교육] 학부모 상담 신뢰 확보 & 방학/내신 특강 수강생 모집 안내문** — 성적 고민 학부모의 핵심 우려를 체계적으로 해소하는 1:1 심층 상담 매뉴얼 및 특강 모집 표준 안내문  
-  `etc-1` · 90원 · text · <https://k-prompt.ai.studio/?view=prompts&promptId=etc-1>
 

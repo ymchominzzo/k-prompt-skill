@@ -21,7 +21,7 @@ stops inventing prompts it cannot vouch for.
 | Action | Cost |
 | --- | --- |
 | Read / search the catalog, get a listing link | **0원**, anonymous |
-| Copy the original text of a **FREE** listing | **0원** — on the page, or anonymously from `GET /api/v1/content/{id}` (9 of 10 free listings today) |
+| Copy the original text of a **FREE** listing | **0원** — on the page, or anonymously from `GET /api/v1/content/{id}` (14 of 15 free listings today) |
 | Buy the original of a paid listing (소장) | one-time KRW card payment, **100원–50,000원** (usually 3,000원) |
 | Run a listing once on K-Prompt's engine | **10P** single text/image, **20P** text+image; a failed run is **0P** |
 
@@ -100,7 +100,7 @@ python3 scripts/kprompt.py index > references/prompt-index.md
 
 That regenerates the snapshot: free listings first, then the paid ones grouped by category.
 
-Verified facts (2026-12-12): 61 listings, 10 free, output types text 46 / image 11 /
+Verified facts (2026-12-12): 61 listings, 15 free, output types text 46 / image 11 /
 text_and_image 4 (29 with an explicit `executionSpec`, the rest default to text at 10P).
 
 ## Skill format notes

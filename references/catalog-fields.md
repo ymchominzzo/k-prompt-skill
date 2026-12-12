@@ -19,7 +19,7 @@ to register.
 
 | Status | Body | Meaning |
 | --- | --- | --- |
-| 200 | `{success: true, content: "..."}` | Public body — every free listing whose text lives on the server. 9 of the 10 free listings today (589–9,625 chars) |
+| 200 | `{success: true, content: "..."}` | Public body — every free listing whose text lives on the server. 14 of the 15 free listings today (286–9,625 chars) |
 | 403 | `{error: "본문 열람 권한이 없습니다. 먼저 구매나 소장을 완료해주세요."}` | Paid or locked. The platform deliberately does not send paid bodies to the browser before purchase |
 | 404 | `{error: "본문 내용을 찾을 수 없습니다."}` | No server-side body for this row — the web client falls back to Firestore, so only the page shows it. Today this is the free listing `Ppkpl4mxQAikO7i8TdCU` (여행플래너) |
 

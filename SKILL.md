@@ -29,7 +29,7 @@ Read the catalog over plain HTTPS. Reading needs **no account, no key, no sign-i
 | What | Reality (verified 2026-12-12) |
 | --- | --- |
 | Reading the catalog | 0원, anonymous, `GET /api/v1/prompts` |
-| Original text of a **FREE** listing | 0원 — readable, copyable, and served anonymously at `GET /api/v1/content/{id}` (9 of 10 free listings today) |
+| Original text of a **FREE** listing | 0원 — readable, copyable, and served anonymously at `GET /api/v1/content/{id}` (14 of 15 free listings today) |
 | Original text of a **paid** listing (소장) | One-time credit-card purchase in KRW, 100원–50,000원 (3,000원 is the common price) |
 | Running a listing once on K-Prompt's own engine | **10P** for single text or single image, **20P** for text+image combined; a failed or empty run costs **0P** |
 | Point value | 1P ≒ 30원 of service value; points are bought inside the app |
@@ -174,7 +174,7 @@ K-Prompt(케이프롬프트)는 한국어 우선 AI 프롬프트·페르소나·
 
 - 목록 조회·검색: **0원**, 인증 불필요
 - 무료(FREE) 상품의 원문 열람·복사: **0원** — 본문은 `GET /api/v1/content/{id}`로도 받을 수 있음
-  (현재 무료 10건 중 9건, 1건은 페이지에서만). 403이면 유료이므로 본문을 옮겨 적지 않습니다
+  (현재 무료 15건 중 14건, 1건은 페이지에서만). 403이면 유료이므로 본문을 옮겨 적지 않습니다
 - 유료 상품 원문 소장: **100원~50,000원** 1회 카드 결제 (보통 3,000원)
 - 플랫폼 엔진 1회 실행: 텍스트 또는 이미지 **10P**, 텍스트+이미지 **20P**, 실패 시 0P
 - **개인 API 키 등록은 필요 없습니다.** 실행은 플랫폼 계정(구글 로그인)과 포인트로 합니다
