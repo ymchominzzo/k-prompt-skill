@@ -56,6 +56,36 @@ frontmatter `name` must match it):
 - Cursor: `~/.cursor/skills/k-prompt/`
 - Project scope: `<repo>/.claude/skills/k-prompt/`
 
+## MCP server (hosted — nothing to install)
+
+The same catalog is also a hosted **MCP server**, so an agent can call it as a tool instead of
+reading the JSON itself.
+
+- Endpoint: `https://k-prompt.ai.studio/api/mcp` (Streamable HTTP, JSON-RPC 2.0, protocol `2025-06-18`)
+- Registry: `io.github.ymchominzzo/k-prompt` in the [Official MCP Registry](https://registry.modelcontextprotocol.io)
+
+```json
+{
+  "mcpServers": {
+    "k-prompt": {
+      "type": "http",
+      "url": "https://k-prompt.ai.studio/api/mcp"
+    }
+  }
+}
+```
+
+| Tool | What it does | Key needed |
+| --- | --- | --- |
+| `search_k_prompts` | search the 61 listings by keyword, category or free-only (up to 25) | no |
+| `get_k_prompt` | one listing's spec and, when that listing is **FREE**, its original text | no |
+| `execute_k_prompt` | run an executable listing once on K-Prompt's engine (10P text / 20P text+image; a failed run is 0P) | yes |
+
+`initialize`, `tools/list`, `search_k_prompts` and a free `get_k_prompt` answer anonymously (HTTP
+200) — no account, no key. An optional key, created at <https://k-prompt.ai.studio>, adds the paid
+parts (paid prompt originals and `execute_k_prompt`) and is sent as `Authorization: Bearer kp_live_...`.
+Client-by-client setup and a manual check: [llms-install.md](llms-install.md).
+
 ## Use
 
 The agent reads `SKILL.md` when it activates. The fastest manual check:
@@ -86,6 +116,7 @@ thumbnail as a `data:` URI.
 ```
 SKILL.md                     the skill itself (frontmatter + procedure)
 README.md                    this file
+llms-install.md              how an agent connects a client to the hosted MCP server
 LICENSE                      MIT-0
 references/
   prompt-index.md            snapshot of all 61 listings with ids, prices, links
