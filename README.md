@@ -1,5 +1,7 @@
 # k-prompt — an Agent Skill for the K-Prompt marketplace
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-ymchominzzo-k-prompt-skill-42313067/badge.svg)](https://www.tensorblock.co/mcp/servers/github-ymchominzzo-k-prompt-skill-42313067)
+
 An [Agent Skill](https://skills.sh) that lets any coding agent (Claude Code, Cursor, Codex,
 OpenCode, OpenClaw, Windsurf…) search **K-Prompt**, a Korean-first marketplace of productized AI
 prompts, personas (SOUL) and work skill packs — and hand the user either the original text to copy
