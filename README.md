@@ -36,6 +36,7 @@ Output types: text 61 · image 12 · text_and_image 5 (49 listings carry an expl
 
 **No personal API key is needed anywhere.** Execution uses the platform's own engine; only a Google
 sign-in (for points and purchases) is ever asked for.
+Exception: 「성격까지 설계된 비서 — 맞춤형 에이전트 설계 키트」 requires your own API key (`requiresOwnApiKey=true`), and 「시니어 코딩 하네스 v2」 requires a subscription (`requiresSubscription=true`).
 
 ## Install
 
