@@ -59,8 +59,8 @@ and the detail payload's `prompt.id` is always `""` — use the id from the URL 
 | `braincellTier` | enum | `master` · `cell` |
 | `createdAt` / `updatedAt` | ISO 8601 | Some legacy rows carry old dates |
 | `likes`, `views`, `downloads`, `rating`, `reviewCount` | number | Mostly 0 today; do not present as social proof |
-| `prerequisites` | object? | 53/78: `requiresPaidApiKey`, `requiresSubscription`, `requiredModelOrService`, `estimatedExternalCost`, `requiredMcpOrTools`, `environmentNotice` — mostly empty/false; today 1 listing sets `requiresPaidApiKey` true (the CellMath-linked assistant kit) and 1 sets `requiresSubscription` true |
-| `requiresOwnApiKey` | bool | **`false` on 77/78** — the platform engine runs it; the one `true` row is the CellMath-linked assistant kit that asks for its own CellMath API key |
+| `prerequisites` | object? | 53/78: `requiresPaidApiKey`, `requiresSubscription`, `requiredModelOrService`, `estimatedExternalCost`, `requiredMcpOrTools`, `environmentNotice` — mostly empty/false; today 1 listing sets `requiresPaidApiKey` true (「성격까지 설계된 비서 — 맞춤형 에이전트 설계 키트」, CellMath-linked) and 1 sets `requiresSubscription` true (「시니어 코딩 하네스 v2」, external coding-agent subscription) |
+| `requiresOwnApiKey` | bool | **`false` on 77/78** — the platform engine runs it; the one `true` row is the CellMath-linked assistant kit (「성격까지 설계된 비서 — 맞춤형 에이전트 설계 키트」) that asks for its own CellMath account and API key or OAuth 2.1 |
 | `isSkillSetType` | bool | 19/78 are multi-step skill packs |
 | `isBlackbox` | bool | 1 listing; body never exposed |
 | `exposeApi` | bool | `true` everywhere |

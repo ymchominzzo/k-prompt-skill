@@ -34,9 +34,15 @@ Output types: text 61 · image 12 · text_and_image 5 (49 listings carry an expl
 | Buy the original of a paid listing (소장) | one-time KRW card payment, **100원–40,000원** (usually 3,000원) |
 | Run a listing once on K-Prompt's engine | **10P** single text/image, **20P** text+image; a failed run is **0P** |
 
-**No personal API key is needed anywhere.** Execution uses the platform's own engine; only a Google
-sign-in (for points and purchases) is ever asked for.
-Exception: 「성격까지 설계된 비서 — 맞춤형 에이전트 설계 키트」 requires your own API key (`requiresOwnApiKey=true`), and 「시니어 코딩 하네스 v2」 requires a subscription (`requiresSubscription=true`).
+**No personal LLM API key is needed for platform runs or ordinary prompts.** Execution uses the
+platform's own engine (10P single text/image, 20P text+image); only a Google sign-in (for points
+and purchases) is ever asked for.
+
+Exceptions — a few external-integration or tool-only listings declare their own prerequisite in
+the catalog JSON (`requiresOwnApiKey` / `requiresSubscription`):
+
+- 「성격까지 설계된 비서 — 맞춤형 에이전트 설계 키트」 (`requiresOwnApiKey=true`) — runs on CellMath MCP, so it needs a CellMath account and API key (direct MCP: Bearer key or OAuth 2.1; Kakao PlayMCP: `sk_live_` key).
+- 「시니어 코딩 하네스 v2」 (`requiresSubscription=true`) — a prompt to run in your own coding agent, so it needs a subscription such as Claude Code, Cursor or Codex.
 
 ## Install
 

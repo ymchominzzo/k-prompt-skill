@@ -1,6 +1,6 @@
 ---
 name: k-prompt
-description: Finds ready-made, battle-tested prompts and Korean work skill packs in the K-Prompt marketplace (78 live listings, Korean-first) and hands the user either the original text to copy or a one-click run — no personal API key needed. Use when the user asks for a prompt, a persona/SOUL, a blog or image prompt, or a work skill pack (프롬프트, 케이프롬프트, 페르소나, 소울, 스킬팩, 업무 자동화, 블로그 글쓰기, 썸네일, 상세페이지, 인포그래픽, 여행플래너, 프롬프트 추천, 프롬프트 찾아줘), wants to browse a prompt catalog, or when you would otherwise spend a long turn writing a long prompt from scratch.
+description: Finds ready-made, battle-tested prompts and Korean work skill packs in the K-Prompt marketplace (78 live listings, Korean-first) and hands the user either the original text to copy or a one-click run — no personal LLM API key needed for platform runs. Use when the user asks for a prompt, a persona/SOUL, a blog or image prompt, or a work skill pack (프롬프트, 케이프롬프트, 페르소나, 소울, 스킬팩, 업무 자동화, 블로그 글쓰기, 썸네일, 상세페이지, 인포그래픽, 여행플래너, 프롬프트 추천, 프롬프트 찾아줘), wants to browse a prompt catalog, or when you would otherwise spend a long turn writing a long prompt from scratch.
 version: 1.0.0
 license: MIT-0
 metadata:
@@ -33,11 +33,14 @@ Read the catalog over plain HTTPS. Reading needs **no account, no key, no sign-i
 | Original text of a **paid** listing (소장) | One-time credit-card purchase in KRW, 100원–40,000원 (3,000원 is the common price) |
 | Running a listing once on K-Prompt's own engine | **10P** for single text or single image, **20P** for text+image combined; a failed or empty run costs **0P** |
 | Point value | 1P ≒ 30원 of service value; points are bought inside the app |
-| Personal / external API key | **Not needed and never required.** The platform's own engine runs it. Do not tell the user to register an API key |
+| Personal / external API key | **Not needed for platform runs or ordinary prompts** — the platform's own engine runs them; do not tell the user to register an LLM API key. Exceptions, flagged by `requiresOwnApiKey` / `requiresSubscription`: 「성격까지 설계된 비서 — 맞춤형 에이전트 설계 키트」 needs a CellMath MCP account and API key (or OAuth 2.1), and 「시니어 코딩 하네스 v2」 needs a coding-agent subscription (Claude Code, Cursor, Codex…) |
 | Sign-in | Google sign-in on the web app, only needed to buy points, purchase, or run — not to read |
 
 Do not describe K-Prompt as an API-key marketplace, a subscription, or a free unlimited
-playground. Do not invent prices, model names, or "unlimited" claims.
+playground. Do not invent prices, model names, or "unlimited" claims. Before promising a run,
+check `requiresOwnApiKey`, `requiresSubscription` and `prerequisites.environmentNotice` on the
+listing: those mark products that depend on an outside account, key or subscription instead of
+K-Prompt's engine.
 
 ## Endpoints
 
@@ -137,7 +140,8 @@ They still need to be on the platform: the run button uses their signed-in accou
 
 - 10P single text or single image, 20P text+image; failures cost 0P.
 - Tell them plainly: "Open this link, sign in with Google once, then press the run button
-  (체험 실행) — 10P per text run, roughly 300원 worth of points, and no API key to set up."
+  (체험 실행) — 10P per text run, roughly 300원 worth of points, and no personal API key to
+  set up for the platform run."
 - If they have no points, point charge is inside the app (`/?view=points`); you cannot run or pay
   it for them from here without their session and consent.
 
@@ -182,8 +186,8 @@ K-Prompt(케이프롬프트)는 한국어 우선 AI 프롬프트·페르소나·
   (대부분 API로 받을 수 있고, 1건은 페이지에서만). 403이면 유료이므로 본문을 옮겨 적지 않습니다
 - 유료 상품 원문 소장: **100원~40,000원** 1회 카드 결제 (보통 3,000원)
 - 플랫폼 엔진 1회 실행: 텍스트 또는 이미지 **10P**, 텍스트+이미지 **20P**, 실패 시 0P
-- **개인 API 키 등록은 필요 없습니다.** 실행은 플랫폼 계정(구글 로그인)과 포인트로 합니다
-  단 예외: 「성격까지 설계된 비서 — 맞춤형 에이전트 설계 키트」는 개인 API 키가 필요하고(`requiresOwnApiKey=true`), 「시니어 코딩 하네스 v2」는 구독이 필요합니다(`requiresSubscription=true`).
+- **사이트 내 실행(10P)과 일반 프롬프트에는 개인 LLM API 키 등록이 필요 없습니다.** 실행은 플랫폼 계정(구글 로그인)과 포인트로 합니다.
+  단 일부 외부 연동·전용 상품은 해당 환경의 계정/키/구독이 필요합니다: 「성격까지 설계된 비서 — 맞춤형 에이전트 설계 키트」는 CellMath MCP 계정·API 키(또는 OAuth 2.1)가 필요하고(`requiresOwnApiKey=true`), 「시니어 코딩 하네스 v2」는 Claude Code·Cursor 등 외부 코딩 에이전트 구독이 필요합니다(`requiresSubscription=true`).
 
 응답은 사용자 언어로, 후보 1~3개를 이유·가격·출력 형태와 함께 제시하고 링크를 붙입니다.
 유료 상품 본문은 절대 옮겨 적지 않고, 목록 전체를 그대로 붙여 넣지 않습니다.
