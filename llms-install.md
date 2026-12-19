@@ -11,7 +11,8 @@ run locally. One remote endpoint is the whole setup.
 - Website: <https://k-prompt.ai.studio>
 
 K-Prompt is a Korean-first marketplace of productized AI prompts, personas (SOUL) and work skill
-packs: 61 live listings at the time of writing.
+packs — a live catalog; the current listing count is kept in [README.md](README.md) and synced
+daily from the public API.
 
 ## 1. Add the server
 

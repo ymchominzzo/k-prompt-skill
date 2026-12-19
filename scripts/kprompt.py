@@ -2,7 +2,7 @@
 """K-Prompt catalog helper — stdlib only, read-only.
 
 Reads the public catalog API (no key, no sign-in) and prints compact rows so an
-agent gets the few columns it needs instead of the whole ~114 KB list JSON.
+agent gets the few columns it needs instead of the whole ~156 KB list JSON.
 
     python3 scripts/kprompt.py list --free
     python3 scripts/kprompt.py list --category "Skill Set"

@@ -18,13 +18,17 @@ stops inventing prompts it cannot vouch for.
 - Machine index: <https://k-prompt.ai.studio/llms.txt> · <https://k-prompt.ai.studio/llms-full.txt>
 - Korean info site: <https://k-prompt.co.kr>
 
+<!-- kprompt-count-start -->
+_Catalog counts are filled in daily from the public API by the `Sync catalog count` workflow._
+<!-- kprompt-count-end -->
+
 ## What it costs (nothing to read)
 
 | Action | Cost |
 | --- | --- |
 | Read / search the catalog, get a listing link | **0원**, anonymous |
-| Copy the original text of a **FREE** listing | **0원** — on the page, or anonymously from `GET /api/v1/content/{id}` (14 of 15 free listings today) |
-| Buy the original of a paid listing (소장) | one-time KRW card payment, **100원–50,000원** (usually 3,000원) |
+| Copy the original text of a **FREE** listing | **0원** — on the page, or anonymously from `GET /api/v1/content/{id}` for most free listings (the rest are page-only) |
+| Buy the original of a paid listing (소장) | one-time KRW card payment, **100원–40,000원** (usually 3,000원) |
 | Run a listing once on K-Prompt's engine | **10P** single text/image, **20P** text+image; a failed run is **0P** |
 
 **No personal API key is needed anywhere.** Execution uses the platform's own engine; only a Google
@@ -79,7 +83,7 @@ reading the JSON itself.
 
 | Tool | What it does | Key needed |
 | --- | --- | --- |
-| `search_k_prompts` | search the 61 listings by keyword, category or free-only (up to 25) | no |
+| `search_k_prompts` | search the live catalog by keyword, category or free-only (up to 25) | no |
 | `get_k_prompt` | one listing's spec and, when that listing is **FREE**, its original text | no |
 | `execute_k_prompt` | run an executable listing once on K-Prompt's engine (10P text / 20P text+image; a failed run is 0P) | yes |
 
@@ -108,10 +112,10 @@ curl -s https://k-prompt.ai.studio/api/v1/prompts \
 
 Every listing opens at `https://k-prompt.ai.studio/?view=prompts&promptId={id}`.
 
-The list payload is ~114 KB for all 61 listings (114,408 bytes, 2026-12-12): thumbnails arrive as an
-`imageUrl` path (`/api/v1/prompts/{id}/image`, so prefix `https://k-prompt.ai.studio`), not as
-embedded base64. Only a single-listing response (`/api/v1/prompts/{id}`) can still inline a
-thumbnail as a `data:` URI.
+The list payload is light — about 156 KB for the whole catalog (156,446 bytes for 78 listings on
+2026-12-19): thumbnails arrive as an `imageUrl` path (`/api/v1/prompts/{id}/image`, so prefix
+`https://k-prompt.ai.studio`), not as embedded base64. Only a single-listing response
+(`/api/v1/prompts/{id}`) can still inline a thumbnail as a `data:` URI.
 
 ## Layout
 
@@ -121,25 +125,42 @@ README.md                    this file
 llms-install.md              how an agent connects a client to the hosted MCP server
 LICENSE                      MIT-0
 references/
-  prompt-index.md            snapshot of all 61 listings with ids, prices, links
+  prompt-index.md            snapshot of the catalog with ids, prices, links (refresh before a release)
   catalog-fields.md          every API field, enums and quirks
 scripts/
   kprompt.py                 read-only helper: list / search / free / show / content / index
+  sync_catalog_count.py      writes the README count block and SKILL.md count from the API (daily workflow)
 ```
 
 ## Maintenance
 
-The catalog changes. Refresh the snapshot before a release, or when the count in `SKILL.md`
-("61 live listings") drifts:
+### Catalog counts (automatic)
+
+The counts in this README are the `kprompt-count` block above (an HTML comment pair named
+`kprompt-count-start` / `kprompt-count-end`). Every day at 03:00 KST (18:00 UTC), and on a manual
+`workflow_dispatch`, [`.github/workflows/sync-catalog-count.yml`](.github/workflows/sync-catalog-count.yml)
+runs `scripts/sync_catalog_count.py`. It reads `GET https://k-prompt.ai.studio/api/v1/prompts`,
+derives the totals from the JSON (`total`, `distributionType`, `isForSale`/`price`,
+`executionSpec.outputType`), aborts without changing anything if the request fails or `total` is
+0/null, rewrites this block and the `N live listings` count in `SKILL.md`'s frontmatter
+description, and commits as `github-actions[bot]` only when the text actually changed.
+
+Run it by hand:
+
+```bash
+gh workflow run sync-catalog-count.yml
+```
+
+### Listing snapshot (manual)
+
+The catalog also changes one listing at a time. Refresh the snapshot in `references/prompt-index.md`
+before a release:
 
 ```bash
 python3 scripts/kprompt.py index > references/prompt-index.md
 ```
 
 That regenerates the snapshot: free listings first, then the paid ones grouped by category.
-
-Verified facts (2026-12-12): 61 listings, 15 free, output types text 46 / image 11 /
-text_and_image 4 (34 with an explicit `executionSpec`, the rest default to text at 10P).
 
 ## Skill format notes
 

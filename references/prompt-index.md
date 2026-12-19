@@ -1,13 +1,19 @@
 # K-Prompt catalog index (snapshot)
 
-Snapshot of `GET https://k-prompt.ai.studio/api/v1/prompts` — 61 listings, 15 free. The live API is always the source of truth.
+Snapshot of `GET https://k-prompt.ai.studio/api/v1/prompts` — 78 listings, 16 free. The live API is always the source of truth.
 
 Every listing opens at `https://k-prompt.ai.studio/?view=prompts&promptId=<id>`. `FREE` = original text readable and copyable at 0원; a KRW price = one-time purchase (소장); real-time execution is 10P single and 20P text+image.
 
 ## Free listings
 
+- **Finance** — 매출·비용·청구·정산 점검을 돕는 재무 보조 프롬프트. 합성 사례 부분 통과, 특정 AI 런타임 실사용 미검증. 본인 업무에 맞게 튜닝 후 사용하세요. 피드백 반영·개선 후 유료 전환 예정입니다.  
+  `prompt_1797177612454_5q7t739lz` · System Prompt · text · <https://k-prompt.ai.studio/?view=prompts&promptId=prompt_1797177612454_5q7t739lz>
+- **HR Manager** — 직원 온보딩·교육·근무 준비를 돕는 인사 보조 프롬프트. 합성 사례 문서상 부분 통과, 특정 AI 런타임 실사용 검증 미완료. 본인 업무에 맞게 튜닝 후 사용하세요. 피드백 반영·개선 후 유료 전…  
+  `prompt_1797178122132_x5az26jr9` · System Prompt · text · <https://k-prompt.ai.studio/?view=prompts&promptId=prompt_1797178122132_x5az26jr9>
 - **급식체/Z세대 말투 인스타 캡션 작성기** — 사진 분위기에 맞춰 "갓생", "오운완", "많관부" 등 최신 유행어를 적절히 섞은 센스 있는 캡션을 생성합니다.  
   `p14` · System Prompt · text · <https://k-prompt.ai.studio/?view=prompts&promptId=p14>
+- **내자아 페르소나 추출 프롬프트** — 대화·게시물·문서에서 장기 메모리를 증거 기반으로 추출하는 프롬프트  
+  `prompt_1797608134437_chkj86s1a` · System Prompt · text · <https://k-prompt.ai.studio/?view=prompts&promptId=prompt_1797608134437_chkj86s1a>
 - **심리상담 및 분석, 행동교정 챗봇용 프롬프트** — 내 감정과 반복되는 행동 패턴을 판단 없이 객관적으로 정리해 주는 비의료 자기 성찰 챗봇 프롬프트입니다. ※ 안내: 본 프롬프트는 의료·임상 심리치료나 정신건강의학적 진단을 대체하지 않는 비의료 …  
   `prompt_1795556872483_gyn9xy8g9` · System Prompt · text · <https://k-prompt.ai.studio/?view=prompts&promptId=prompt_1795556872483_gyn9xy8g9>
 - **테크니컬 SEO 블로그 자동 생성 및 메타태그 최적화** — 원고 초안만 넣으면 구글 및 네이버 검색 상위 노출(SEO)에 최적화된 마크다운 블로그 글과 H1~H3 구조, JSON-LD 스키마까지 자동 생성합니다.  
@@ -26,10 +32,6 @@ Every listing opens at `https://k-prompt.ai.studio/?view=prompts&promptId=<id>`.
   `ap-brand-matching-dna` · Lifestyle · text · <https://k-prompt.ai.studio/?view=prompts&promptId=ap-brand-matching-dna>
 - **대화 패턴 기반 나만의 SNS 밈(Meme) & 짤방 생성기** — 나의 질문 스타일과 말버릇을 인스타그램 릴스, 스레드(Threads), 트위터용 바이럴 밈(Meme) 대사와 상황극으로 패러디합니다.  
   `ap-ai-sns-meme-gen` · Lifestyle · text · <https://k-prompt.ai.studio/?view=prompts&promptId=ap-ai-sns-meme-gen>
-- **챗GPT 다중지능 & 인지 강점(IQ) 심층 분석기** — 나와 나눈 대화 기록, 질문 스타일, 어휘 패턴을 분석하여 8대 다중지능 및 인지 사고 특성(수렴/발산)과 포텐셜을 도출합니다.  
-  `ap-iq-multiple-intelligence` · Lifestyle · text · <https://k-prompt.ai.studio/?view=prompts&promptId=ap-iq-multiple-intelligence>
-- **심리 제1원칙 소크라테스식 증류관 (Psychological Distiller)** — 날카로운 소크라테스식 질문을 통해 방어기제를 벗겨내고, 3~4회의 문답으로 당신의 가장 순수한 기저 욕망과 심리 제1원칙을 증류해 드립니다. [사용 방법: 고민이나 목표를 1~2문장으로 입력하세요]  
-  `prompt_1794017291274_c6c2d248` · 라이프스타일 · text · <https://k-prompt.ai.studio/?view=prompts&promptId=prompt_1794017291274_c6c2d248>
 - **💇 [서비스/뷰티] 미용실·피부과 노쇼(No-Show) 방지 예약 확정 & 단골 리콜 알림톡** — 예약 부도(노쇼)를 90% 이상 줄여주는 정중한 예약 확정 안내와 시술 후 만족도 조사 및 30일 재방문 유도 알림톡 템플릿  
   `service-1` · 서비스업 · text · <https://k-prompt.ai.studio/?view=prompts&promptId=service-1>
 - **인스타 스토리/피드 레이아웃 & 보정 가이드 (이미지 편집)** — 사진 한 장도 평범하지 않게! 이미지 편집 및 스토리 꾸미기 팁과 사진 보정 수치를 추천해주는 가이드입니다.  
@@ -39,17 +41,37 @@ Every listing opens at `https://k-prompt.ai.studio/?view=prompts&promptId=<id>`.
 
 ## Paid and execution-only listings
 
-### System Prompt (22)
+### System Prompt (32)
 
 - **B2B 콜드메일 & 링크드인 세일즈 카피라이팅** — 타겟 고객사 정보와 솔루션의 강점을 입력하면, 의사결정권자의 관심을 끄는 개인화된 B2B 콜드메일과 링크드인 제안 메시지를 생성합니다.  
   `p12` · 100원 · text · <https://k-prompt.ai.studio/?view=prompts&promptId=p12>
-- **[소울 #1] 프로불편러 소울 — 변명·고민·거절 3초 컷** — 무조건 내 편 들어주는 AI가 지겹다면. 변명 해체·선택지 손절·단호한 거절을 한 번에 처리하는 냉정한 참모 SOUL.md  
+- **Customer Support** — 고객 문의를 분류하고 제공된 정책에 따라 답변 초안과 확인 질문을 만드는 업무 보조 프롬프트. 합성 사례 문서상 모의 검토이며 특정 AI 런타임 실사용은 미검증입니다.  
+  `prompt_1797180419240_lhcomxtmy` · 3,000원 · text · <https://k-prompt.ai.studio/?view=prompts&promptId=prompt_1797180419240_lhcomxtmy>
+- **Executive Admin** — 일정·마감·문서·업무 요청과 후속 조치를 정리하는 업무 보조 프롬프트. 합성 사례 모의 검토이며 특정 AI 런타임 실사용은 미검증입니다.  
+  `prompt_1797177911939_wcb276gbm` · 3,000원 · text · <https://k-prompt.ai.studio/?view=prompts&promptId=prompt_1797177911939_wcb276gbm>
+- **IT Engineer** — IT 장애와 운영 이슈의 점검·복구 계획을 정리합니다. 합성 사례 문서상 모의 검토이며 특정 AI 런타임 실사용은 미검증입니다.  
+  `prompt_1797181574782_w3f4ucqm9` · 3,000원 · text · <https://k-prompt.ai.studio/?view=prompts&promptId=prompt_1797181574782_w3f4ucqm9>
+- **IT Security** — 자산·접근 경고·백업과 사고 대응을 검토하고 인계 초안을 정리합니다. 합성 사례 문서상 모의 검토이며 특정 AI 런타임 실사용은 미검증입니다.  
+  `prompt_1797181783784_p312byt06` · 3,000원 · text · <https://k-prompt.ai.studio/?view=prompts&promptId=prompt_1797181783784_p312byt06>
+- **Inventory & Shipping** — 품목·수량·주문·운송 기록을 대조해 부족·초과·지연과 확인 항목을 정리합니다. 합성 사례 문서상 모의 검토이며 특정 AI 런타임 실사용은 미검증입니다.  
+  `prompt_1797180881577_2h9ethty8` · 3,000원 · text · <https://k-prompt.ai.studio/?view=prompts&promptId=prompt_1797180881577_2h9ethty8>
+- **Marketing** — 고객·목표·제품 자료를 바탕으로 캠페인과 콘텐츠 초안을 작성합니다. 합성 사례 문서상 모의 검토이며 특정 AI 런타임 실사용은 미검증입니다.  
+  `prompt_1797181218367_ka3xe7gh1` · 3,000원 · text · <https://k-prompt.ai.studio/?view=prompts&promptId=prompt_1797181218367_ka3xe7gh1>
+- **Quality Control** — 기준과 증거를 결과물에 대조해 결함과 재검증 계획을 정리합니다. 공식 기준이나 근거가 충분하지 않으면 판정을 보류하고, 필요한 확인 자료를 요청합니다. 합성 사례 문서상 모의 검토이며 특정 AI 런  
+  `prompt_1797181417827_jzdoqhck2` · 3,000원 · text · <https://k-prompt.ai.studio/?view=prompts&promptId=prompt_1797181417827_jzdoqhck2>
+- **Sales Director** — 제공된 리드 정보와 정책으로 영업 적합도와 후속 연락 초안을 정리합니다. 합성 사례 문서상 모의 검토이며 특정 AI 런타임 실사용은 미검증입니다.  
+  `prompt_1797180708990_bst5h6nzd` · 3,000원 · text · <https://k-prompt.ai.studio/?view=prompts&promptId=prompt_1797180708990_bst5h6nzd>
+- **Supply Chain** — 공급업체 견적·리드타임·최소 주문량·품질·납기 위험을 비교하고 사람 승인안을 준비합니다. 합성 사례 문서상 모의 검토이며 특정 AI 런타임 실사용은 미검증입니다.  
+  `prompt_1797181030511_4w036wt8w` · 3,000원 · text · <https://k-prompt.ai.studio/?view=prompts&promptId=prompt_1797181030511_4w036wt8w>
+- **[모임/바이럴] 회식·단체 사진 화풍 변환기 — 조선 풍속화·르네상스·언리얼 5종** — 회식·모임·친구 단체 사진의 인원 수, 포즈, 표정, 테이블 구도는 그대로 고정하고 화풍만 김홍도 풍속화·르네상스 유화·언리얼 엔진 등 5가지 스타일로 재탄생시키는 이미지 변환 프롬프트 (카톡 전송  
+  `prompt_1797217875806_x20k4u80f` · 3,000원 · image · <https://k-prompt.ai.studio/?view=prompts&promptId=prompt_1797217875806_x20k4u80f>
+- **[소울 #1] 팩폭러 소울 — 변명·고민·거절 3초 컷** — 무조건 내 편 들어주는 AI가 지겹다면. 변명 해체·선택지 손절·단호한 거절을 한 번에 처리하는 냉정한 참모 SOUL.md  
   `prompt_1795909074834_3l7q9dzs1` · 3,000원 · text · <https://k-prompt.ai.studio/?view=prompts&promptId=prompt_1795909074834_3l7q9dzs1>
 - **[실무/과제] AI 티 지우개 — GPT·제미나이 번역투·나열식 문장 3초 교정** — "~하는 것은 매우 중요합니다. 첫째, 둘째…" 같은 AI 냄새 문장을 사람이 쓴 문체로 바꾸고, 어디서 AI 티가 났는지까지 짚어 드립니다.  
   `prompt_1796019215782_vuhwp2qcu` · 3,000원 · text · <https://k-prompt.ai.studio/?view=prompts&promptId=prompt_1796019215782_vuhwp2qcu>
-- **꽃 장식 축하 카드 세트 목업 이미지** — 기념일과 색감을 입력해 조화로운 꽃 장식 카드 세트를 한 장의 목업 이미지로 만듭니다. 대표 이미지는 Seedream 5.5로 만든 예시이며 K-Prompt 실행 결과는 아직 검증하지 않았습니다.   
+- **꽃 장식 축하 카드 세트 목업 이미지** — 기념일과 색감을 입력해 조화로운 꽃 장식 카드 세트를 한 장의 목업 이미지로 만듭니다. 대표 이미지는 Seedream 5.5로 별도 생성한 예시입니다. 예시 입력으로 K-Prompt 이미지 생성 1  
   `prompt_1796394909201_tydke2pyp` · 3,000원 · image · <https://k-prompt.ai.studio/?view=prompts&promptId=prompt_1796394909201_tydke2pyp>
-- **나만의 미니어처 피규어 패키지 이미지** — 직업과 색감을 입력해 장난감 패키지 속 아기자기한 오리지널 피규어 장면을 만듭니다. 대표 이미지는 Seedream 5.5로 만든 예시이며 K-Prompt 실행 결과는 아직 검증하지 않았습니다. 입력  
+- **나만의 미니어처 피규어 패키지 이미지** — 직업과 색감을 입력해 장난감 패키지 속 아기자기한 피규어 장면을 만듭니다. 대표 이미지는 Seedream 5.5로 별도 생성한 예시입니다. 예시 입력으로 K-Prompt 이미지 생성 1회 확인했습니  
   `prompt_1796394802958_besp4p1x4` · 3,000원 · image · <https://k-prompt.ai.studio/?view=prompts&promptId=prompt_1796394802958_besp4p1x4>
 - **마이크로브랜드 제품 화보 이미지** — 가상의 제품과 색감으로 감각적인 미니멀 제품 화보 이미지를 만듭니다. 대표 이미지는 Seedream 5.5로 만든 예시이며 K-Prompt 실행 결과는 아직 검증하지 않았습니다. 입력과 모델에 따라  
   `prompt_1796434701132_cvvq88trx` · 3,000원 · image · <https://k-prompt.ai.studio/?view=prompts&promptId=prompt_1796434701132_cvvq88trx>
@@ -86,7 +108,7 @@ Every listing opens at `https://k-prompt.ai.studio/?view=prompts&promptId=<id>`.
 - **(ai글쓰기검사기능포함) 교사용 공정한 글쓰기 예비 검토 | 근거·대안·면담 질문** — 학생 글의 관찰 가능한 특징과 대안 설명을 정리해 공정한 글쓰기 피드백과 비난 없는 면담 준비를 돕습니다.  
   `prompt_1795819454496_qp4n5e7on` · 19,900원 · text · <https://k-prompt.ai.studio/?view=prompts&promptId=prompt_1795819454496_qp4n5e7on>
 
-### Skill Set (12)
+### Skill Set (16)
 
 - **📈 [랜딩페이지] 최신 B2B/SaaS 플랫(Flat) 벡터 일러스트레이션** — Notion, Slack 스타일! 깔끔한 선과 세련된 색감으로 비즈니스 문서와 랜딩페이지의 품격을 높이는 벡터 스타일 프롬프트.  
   `gen-ill-3` · 150원 · text · <https://k-prompt.ai.studio/?view=prompts&promptId=gen-ill-3>
@@ -112,16 +134,28 @@ Every listing opens at `https://k-prompt.ai.studio/?view=prompts&promptId=<id>`.
   `f2` · 450원 · text · <https://k-prompt.ai.studio/?view=prompts&promptId=f2>
 - **📸 [뷰티/코스메틱] 언리얼 엔진5 급 초현실 하이엔드 제품 화보 레시피** — 제품 사진을 업로드하면, 에스티로더/샤넬 급의 럭셔리 글로벌 캠페인 화보로 바꿔주는 이미지 생성/합성 프롬프트입니다.  
   `p21` · 500원 · text · <https://k-prompt.ai.studio/?view=prompts&promptId=p21>
+- **[앱인토스 스타터] 토스 심사 통과 · 비게임 미니앱 UI 규격 팩** — 2026년 12월 실제 출시·승인 사례 기준으로, 앱인토스 비게임 미니앱의 세이프 에리어·하단 CTA·다크모드·IAP/IAA 훅 자리·`AGENTS.md` 규격을 코딩 에이전트에 통째로 붙여넣어 세  
+  `prompt_1797418454849_sl195svvm` · 3,000원 · text_and_image · <https://k-prompt.ai.studio/?view=prompts&promptId=prompt_1797418454849_sl195svvm>
+- **성격까지 설계된 비서 — 맞춤형 에이전트 설계 키트** — 복제가 아니라 연장. 내 기억·판단기준을 재료로 또 하나의 관점을 생성하고, 빈틈 보강을 승인한 것만 흡수하는 6단계 설계 키트.(별도의하네스구성지식필요. 에이전트간 기억공유)  
+  `prompt_1797076837742_pulgf9fgg` · 3,000원 · text · <https://k-prompt.ai.studio/?view=prompts&promptId=prompt_1797076837742_pulgf9fgg>
+- **[MCP 마켓 올인원] 원격 MCP 서버 7곳 동시 배포·인증·Discovery 100% 팩** — 2026년 12월 실제 게시·통과 사례 기준으로, 이미 만든 원격 MCP 서버를 Official MCP Registry·Glama·awesome PR·디렉터리 4곳에 올리고 SealKeeper 인증  
+  `prompt_1797417576749_b136yoglo` · 9,900원 · text · <https://k-prompt.ai.studio/?view=prompts&promptId=prompt_1797417576749_b136yoglo>
+- **[12개 레포 통합 운용] 세계관부터 검수까지** — 12개 공개 레포를 선언→판정→생성→검수 순서로 통합 운용하는 AI 영상 제작 운용법  
+  `prompt_1797643013550_5tqbkcjas` · 40,000원 · text · <https://k-prompt.ai.studio/?view=prompts&promptId=prompt_1797643013550_5tqbkcjas>
 
-### Harness (1)
+### Harness (2)
 
 - **응답 일관성 평가 하네스** — LLM 응답의 일관성을 검증하는 자동 평가 파이프라인 프롬프트 및 스크립트 구조  
   `p3` · 300원 · text · <https://k-prompt.ai.studio/?view=prompts&promptId=p3>
+- **[개발/아키텍처] 시니어 코딩 하네스 v2 — 트리 메모리 · 전제 의심 · 실물 검증** — Neo4j·Tree-sitter 없이 DB·권한·코드·환경설정·워크플로우를 하나의 트리로 묶고, 사용자 전제 의심 → 의무적 반대 관점 → 폭발 반경 체크 → 데드코드 정리 → 실물/미확인 분리 보  
+  `prompt_1797221527218_apqjr6p18` · 3,000원 · text · <https://k-prompt.ai.studio/?view=prompts&promptId=prompt_1797221527218_apqjr6p18>
 
-### 라이프스타일 (1)
+### 라이프스타일 (2)
 
 - **[미술사 단품] 조선 후기 풍속화 (단원 김홍도/혜원 신윤복 화풍) - 현대 직장인 5명의 삼겹살 회식과 소주 건배 단체사진** — 미술사 재료학과 인물 식별성 보존 규칙이 완비된 단품 이미지 프롬프트. [적용 사조]: 조선 후기 풍속화 (단원 김홍도/혜원 신윤복 화풍) [인물 보존 가이드]: 5명 직장인의 고유한 얼굴 윤곽,   
   `prompt_1791211166349_4d43208c` · 3,000원 · text · <https://k-prompt.ai.studio/?view=prompts&promptId=prompt_1791211166349_4d43208c>
+- **심리 제1원칙 소크라테스식 증류관 (Psychological Distiller)** — 날카로운 소크라테스식 질문으로 방어기제를 벗겨내고, 5단계 문답(CBT 하향 화살표 + ACT 가치 명료화)으로 당신의 가장 순수한 기저 욕망과 심리 제1원칙을 증류해 드립니다. [사용 방법: 고민  
+  `prompt_1794017291274_c6c2d248` · 3,000원 · text · <https://k-prompt.ai.studio/?view=prompts&promptId=prompt_1794017291274_c6c2d248>
 
 ### IT/개발 (1)
 

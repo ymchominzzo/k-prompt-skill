@@ -1,6 +1,6 @@
 ---
 name: k-prompt
-description: Finds ready-made, battle-tested prompts and Korean work skill packs in the K-Prompt marketplace (61 live listings, Korean-first) and hands the user either the original text to copy or a one-click run — no personal API key needed. Use when the user asks for a prompt, a persona/SOUL, a blog or image prompt, or a work skill pack (프롬프트, 케이프롬프트, 페르소나, 소울, 스킬팩, 업무 자동화, 블로그 글쓰기, 썸네일, 상세페이지, 인포그래픽, 여행플래너, 프롬프트 추천, 프롬프트 찾아줘), wants to browse a prompt catalog, or when you would otherwise spend a long turn writing a long prompt from scratch.
+description: Finds ready-made, battle-tested prompts and Korean work skill packs in the K-Prompt marketplace (78 live listings, Korean-first) and hands the user either the original text to copy or a one-click run — no personal API key needed. Use when the user asks for a prompt, a persona/SOUL, a blog or image prompt, or a work skill pack (프롬프트, 케이프롬프트, 페르소나, 소울, 스킬팩, 업무 자동화, 블로그 글쓰기, 썸네일, 상세페이지, 인포그래픽, 여행플래너, 프롬프트 추천, 프롬프트 찾아줘), wants to browse a prompt catalog, or when you would otherwise spend a long turn writing a long prompt from scratch.
 version: 1.0.0
 license: MIT-0
 metadata:
@@ -26,11 +26,11 @@ Read the catalog over plain HTTPS. Reading needs **no account, no key, no sign-i
 
 ## Facts you must not get wrong
 
-| What | Reality (verified 2026-12-12) |
+| What | Reality (verified 2026-12-19) |
 | --- | --- |
 | Reading the catalog | 0원, anonymous, `GET /api/v1/prompts` |
-| Original text of a **FREE** listing | 0원 — readable, copyable, and served anonymously at `GET /api/v1/content/{id}` (14 of 15 free listings today) |
-| Original text of a **paid** listing (소장) | One-time credit-card purchase in KRW, 100원–50,000원 (3,000원 is the common price) |
+| Original text of a **FREE** listing | 0원 — readable, copyable, and served anonymously at `GET /api/v1/content/{id}` (most free listings today; the rest are page-only) |
+| Original text of a **paid** listing (소장) | One-time credit-card purchase in KRW, 100원–40,000원 (3,000원 is the common price) |
 | Running a listing once on K-Prompt's own engine | **10P** for single text or single image, **20P** for text+image combined; a failed or empty run costs **0P** |
 | Point value | 1P ≒ 30원 of service value; points are bought inside the app |
 | Personal / external API key | **Not needed and never required.** The platform's own engine runs it. Do not tell the user to register an API key |
@@ -50,11 +50,11 @@ playground. Do not invent prices, model names, or "unlimited" claims.
 | Human page filtered by category | `https://k-prompt.ai.studio/?view=prompts&cat={category}` |
 
 There is **no server-side search or pagination**: query strings such as `?q=` are ignored and
-`?limit=`/`?page=` return all 61 rows. Filter locally.
+`?limit=`/`?page=` return every row. Filter locally.
 
-The list response is **light: ~114 KB for all 61 listings** (114,408 bytes, verified 2026-12-12)
+The list response is **light: ~156 KB for the whole catalog** (156,446 bytes for 78 listings, measured 2026-12-19)
 because thumbnails are now links, not embedded images. `imageUrl` is a **relative path**
-`/api/v1/prompts/{id}/image` on 26 listings (2 more point at absolute Unsplash URLs) — prepend
+`/api/v1/prompts/{id}/image` for most thumbnails (a few point at absolute Unsplash URLs) — prepend
 `https://k-prompt.ai.studio` when you need to fetch or render it. The old ~4 MB base64 `data:`
 blob is gone from the list; it is still returned by the **single-listing** endpoint
 `GET /api/v1/prompts/{id}` (~150 KB for an id that has a thumbnail).
@@ -94,13 +94,13 @@ curl -s https://k-prompt.ai.studio/api/v1/prompts \
 Agents that only have a page-fetch tool (`web_fetch` and the like) can call the same URLs:
 
 ```
-web_fetch https://k-prompt.ai.studio/api/v1/prompts              # ~114 KB, all 61 — fine to fetch whole
+web_fetch https://k-prompt.ai.studio/api/v1/prompts              # ~156 KB, the whole catalog — fine to fetch whole
 web_fetch https://k-prompt.ai.studio/api/v1/prompts/{id}         # one listing (~150 KB if it has a thumbnail)
 ```
 
-The list is small enough to fetch in one go, but 61 rows of Korean copy still crowd a context, so a
-fetch tool can start from [`references/prompt-index.md`](references/prompt-index.md) (all 61 ids,
-prices and links) and confirm candidates one id at a time. Refresh the snapshot with
+The list is small enough to fetch in one go, but the whole catalog of Korean copy still crowds a
+context, so a fetch tool can start from [`references/prompt-index.md`](references/prompt-index.md)
+(every id, price and link) and confirm candidates one id at a time. Refresh the snapshot with
 `python3 scripts/kprompt.py index`; the live API is always authoritative.
 
 ## Reading and handing over a listing
@@ -123,7 +123,7 @@ curl -s https://k-prompt.ai.studio/api/v1/content/ap-ai-roast-weakness | jq -r '
 python3 scripts/kprompt.py content ap-ai-roast-weakness   # same thing, plain text
 ```
 
-### Worked examples (ids verified 2026-12-12)
+### Worked examples (ids verified 2026-12-19)
 
 | User asks | Look here | What to send |
 | --- | --- | --- |
@@ -147,7 +147,7 @@ They still need to be on the platform: the run button uses their signed-in accou
   gloss if useful.
 - Say why the listing fits (job, input it needs, output shape), not just its name.
 - When two are close, show both with their price and output type so the user chooses.
-- Do not dump the catalog. A short list of real candidates beats a table of 61 rows.
+- Do not dump the catalog. A short list of real candidates beats a table of the whole catalog.
 
 ## Failure modes
 
@@ -167,7 +167,7 @@ They still need to be on the platform: the run button uses their signed-in accou
 
 | Path | What it is |
 | --- | --- |
-| `references/prompt-index.md` | Snapshot of all 61 listings: id, price, category, output, link |
+| `references/prompt-index.md` | Snapshot of all listings: id, price, category, output, link |
 | `references/catalog-fields.md` | Every field of the list and detail payloads, with quirks |
 | `scripts/kprompt.py` | Read-only helper: `list`, `search`, `free`, `show`, `content`, `index` |
 
@@ -179,8 +179,8 @@ K-Prompt(케이프롬프트)는 한국어 우선 AI 프롬프트·페르소나·
 
 - 목록 조회·검색: **0원**, 인증 불필요
 - 무료(FREE) 상품의 원문 열람·복사: **0원** — 본문은 `GET /api/v1/content/{id}`로도 받을 수 있음
-  (현재 무료 15건 중 14건, 1건은 페이지에서만). 403이면 유료이므로 본문을 옮겨 적지 않습니다
-- 유료 상품 원문 소장: **100원~50,000원** 1회 카드 결제 (보통 3,000원)
+  (대부분 API로 받을 수 있고, 1건은 페이지에서만). 403이면 유료이므로 본문을 옮겨 적지 않습니다
+- 유료 상품 원문 소장: **100원~40,000원** 1회 카드 결제 (보통 3,000원)
 - 플랫폼 엔진 1회 실행: 텍스트 또는 이미지 **10P**, 텍스트+이미지 **20P**, 실패 시 0P
 - **개인 API 키 등록은 필요 없습니다.** 실행은 플랫폼 계정(구글 로그인)과 포인트로 합니다
 
