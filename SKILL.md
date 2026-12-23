@@ -1,6 +1,6 @@
 ---
 name: k-prompt
-description: Finds ready-made, battle-tested prompts and Korean work skill packs in the K-Prompt marketplace (78 live listings, Korean-first) and hands the user either the original text to copy or a one-click run — no personal LLM API key needed for platform runs. Use when the user asks for a prompt, a persona/SOUL, a blog or image prompt, or a work skill pack (프롬프트, 케이프롬프트, 페르소나, 소울, 스킬팩, 업무 자동화, 블로그 글쓰기, 썸네일, 상세페이지, 인포그래픽, 여행플래너, 프롬프트 추천, 프롬프트 찾아줘), wants to browse a prompt catalog, or when you would otherwise spend a long turn writing a long prompt from scratch.
+description: Finds ready-made, battle-tested prompts and Korean work skill packs in the K-Prompt marketplace (81 live listings, Korean-first) and hands the user either the original text to copy or a one-click run — no personal LLM API key needed for platform runs. Use when the user asks for a prompt, a persona/SOUL, a blog or image prompt, or a work skill pack (프롬프트, 케이프롬프트, 페르소나, 소울, 스킬팩, 업무 자동화, 블로그 글쓰기, 썸네일, 상세페이지, 인포그래픽, 여행플래너, 프롬프트 추천, 프롬프트 찾아줘), wants to browse a prompt catalog, or when you would otherwise spend a long turn writing a long prompt from scratch.
 version: 1.0.0
 license: MIT-0
 metadata:

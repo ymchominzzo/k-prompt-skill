@@ -20,9 +20,9 @@ stops inventing prompts it cannot vouch for.
 
 <!-- kprompt-count-start -->
 **Catalog snapshot (auto-synced daily from `GET https://k-prompt.ai.studio/api/v1/prompts`):**
-**78 listings** — **16 free**, **62 paid** (61 with a KRW price, 1 execution-only).
+**81 listings** — **19 free**, **62 paid** (61 with a KRW price, 1 execution-only).
 Paid originals 100원–40,000원 (most common 3,000원).
-Output types: text 61 · image 12 · text_and_image 5 (49 listings carry an explicit `executionSpec`; the rest default to text at 10P).
+Output types: text 64 · image 12 · text_and_image 5 (52 listings carry an explicit `executionSpec`; the rest default to text at 10P).
 <!-- kprompt-count-end -->
 
 ## What it costs (nothing to read)
