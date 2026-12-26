@@ -23,6 +23,7 @@ stops inventing prompts it cannot vouch for.
 **81 listings** — **19 free**, **62 paid** (61 with a KRW price, 1 execution-only).
 Paid originals 100원–40,000원 (most common 3,000원).
 Output types: text 64 · image 12 · text_and_image 5 (52 listings carry an explicit `executionSpec`; the rest default to text at 10P).
+Snapshot 2026-12-26 · 324,601 bytes. <!-- kprompt-snapshot:bd5cb3f5;2026-12-26 -->
 <!-- kprompt-count-end -->
 
 ## What it costs (nothing to read)
@@ -122,10 +123,12 @@ curl -s https://k-prompt.ai.studio/api/v1/prompts \
 
 Every listing opens at `https://k-prompt.ai.studio/?view=prompts&promptId={id}`.
 
-The list payload is light — about 156 KB for the whole catalog (156,446 bytes for 78 listings on
-2026-12-19): thumbnails arrive as an `imageUrl` path (`/api/v1/prompts/{id}/image`, so prefix
-`https://k-prompt.ai.studio`), not as embedded base64. Only a single-listing response
-(`/api/v1/prompts/{id}`) can still inline a thumbnail as a `data:` URI.
+The list payload is <!-- kprompt-size-start -->about 325 KB for the whole catalog (324,601 bytes for 81 listings on 2026-12-26)<!-- kprompt-size-end -->:
+thumbnails arrive as an `imageUrl` path (`/api/v1/prompts/{id}/image`, so prefix
+`https://k-prompt.ai.studio`), not as embedded base64 — the growth is `authorAvatar`, embedded as a
+base64 `data:` URI on 3 rows (~143 KB of characters). A single-listing response
+(`GET /api/v1/prompts/{id}`) sampled 0.9–55 KB on 2026-12-26; its large end is an embedded
+`authorAvatar`, not the thumbnail.
 
 ## Layout
 
@@ -139,38 +142,54 @@ references/
   catalog-fields.md          every API field, enums and quirks
 scripts/
   kprompt.py                 read-only helper: list / search / free / show / content / index
-  sync_catalog_count.py      writes the README count block and SKILL.md count from the API (daily workflow)
+  sync_catalog_count.py      syncs the README block, SKILL.md figures and prompt-index.md from the API (daily workflow)
 ```
 
 ## Maintenance
 
-### Catalog counts (automatic)
+### Catalog snapshot (automatic)
 
-The counts in this README are the `kprompt-count` block above (an HTML comment pair named
-`kprompt-count-start` / `kprompt-count-end`). Every day at 03:00 KST (18:00 UTC), and on a manual
-`workflow_dispatch`, [`.github/workflows/sync-catalog-count.yml`](.github/workflows/sync-catalog-count.yml)
+The catalog figures in this README are the `kprompt-count` block above (an HTML comment pair named
+`kprompt-count-start` / `kprompt-count-end`) and the `kprompt-size` phrase in *Use*; `SKILL.md`
+carries the same figures between its own markers. Every day at 03:00 KST (18:00 UTC), and on a
+manual `workflow_dispatch`, [`.github/workflows/sync-catalog-count.yml`](.github/workflows/sync-catalog-count.yml)
 runs `scripts/sync_catalog_count.py`. It reads `GET https://k-prompt.ai.studio/api/v1/prompts`,
-derives the totals from the JSON (`total`, `distributionType`, `isForSale`/`price`,
-`executionSpec.outputType`), aborts without changing anything if the request fails or `total` is
-0/null, rewrites this block and the `N live listings` count in `SKILL.md`'s frontmatter
-description, and commits as `github-actions[bot]` only when the text actually changed.
+derives the figures from the JSON (`total`, `distributionType`, `isForSale`/`price`,
+`executionSpec.outputType`, payload bytes), aborts without changing anything if the request fails
+or `total` is 0/null, and rewrites, only where the text actually changes:
+
+- this README — the count block (now with the snapshot date, payload size and a hidden
+  `<!-- kprompt-snapshot:<fingerprint>;<date> -->` marker) and the `kprompt-size` phrase
+  (whole-catalog size, byte count, listing count, date);
+- `SKILL.md` — the `(N live listings, Korean-first)` phrase in the frontmatter description, the
+  `verified YYYY-MM-DD` date and whole-catalog size phrase (between markers), and the
+  `~NNN KB, the whole catalog` comment in the `web_fetch` example;
+- `references/prompt-index.md` — regenerated with `scripts/kprompt.py index` (the same renderer).
+
+The fingerprint hashes the regenerated index and the derived figures. While the catalog is
+unchanged the stored snapshot date is kept, so nothing is committed; as soon as any listing or
+figure changes, the date becomes that day (KST), `README.md` changes together with the index, and
+the workflow commits everything as `github-actions[bot]` (the workflow step adds `README.md` and
+`SKILL.md`; when running in Actions the script also `git add`s `references/prompt-index.md` so it
+lands in the same commit). `references/catalog-fields.md`, the worked-example ids/date and the
+single-listing size sample in `SKILL.md` are still updated by hand — re-check those before a
+release.
 
 Run it by hand:
 
 ```bash
 gh workflow run sync-catalog-count.yml
+python3 scripts/sync_catalog_count.py --dry-run   # show what would change; writes nothing
 ```
 
-### Listing snapshot (manual)
+### Listing snapshot
 
-The catalog also changes one listing at a time. Refresh the snapshot in `references/prompt-index.md`
-before a release:
+`references/prompt-index.md` is refreshed by the same daily job: free listings first, then the paid
+ones grouped by category. For an on-demand refresh:
 
 ```bash
 python3 scripts/kprompt.py index > references/prompt-index.md
 ```
-
-That regenerates the snapshot: free listings first, then the paid ones grouped by category.
 
 ## Skill format notes
 
