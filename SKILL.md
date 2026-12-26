@@ -26,7 +26,7 @@ Read the catalog over plain HTTPS. Reading needs **no account, no key, no sign-i
 
 ## Facts you must not get wrong
 
-| What | Reality (verified 2026-12-19) |
+| What | Reality (<!-- kprompt-date-start -->verified 2026-12-26<!-- kprompt-date-end -->) |
 | --- | --- |
 | Reading the catalog | 0원, anonymous, `GET /api/v1/prompts` |
 | Original text of a **FREE** listing | 0원 — readable, copyable, and served anonymously at `GET /api/v1/content/{id}` (most free listings today; the rest are page-only) |
@@ -55,12 +55,13 @@ K-Prompt's engine.
 There is **no server-side search or pagination**: query strings such as `?q=` are ignored and
 `?limit=`/`?page=` return every row. Filter locally.
 
-The list response is **light: ~156 KB for the whole catalog** (156,446 bytes for 78 listings, measured 2026-12-19)
-because thumbnails are now links, not embedded images. `imageUrl` is a **relative path**
+The list response is <!-- kprompt-size-start -->**~325 KB for the whole catalog** (324,601 bytes for 81 listings, measured 2026-12-26)<!-- kprompt-size-end -->;
+thumbnails are links, not embedded images, but rows now carry `authorAvatar` and 3 rows embed it
+as a base64 `data:` URI (~143 KB of characters), which is what grew the payload. `imageUrl` is a **relative path**
 `/api/v1/prompts/{id}/image` for most thumbnails (a few point at absolute Unsplash URLs) — prepend
-`https://k-prompt.ai.studio` when you need to fetch or render it. The old ~4 MB base64 `data:`
-blob is gone from the list; it is still returned by the **single-listing** endpoint
-`GET /api/v1/prompts/{id}` (~150 KB for an id that has a thumbnail).
+`https://k-prompt.ai.studio` when you need to fetch or render it. The **single-listing** endpoint
+`GET /api/v1/prompts/{id}` sampled 0.9–55 KB on 2026-12-26, the large end being an embedded
+base64 `authorAvatar`, not the thumbnail.
 Field-by-field reference: [`references/catalog-fields.md`](references/catalog-fields.md).
 
 ## Search the catalog
@@ -97,8 +98,8 @@ curl -s https://k-prompt.ai.studio/api/v1/prompts \
 Agents that only have a page-fetch tool (`web_fetch` and the like) can call the same URLs:
 
 ```
-web_fetch https://k-prompt.ai.studio/api/v1/prompts              # ~156 KB, the whole catalog — fine to fetch whole
-web_fetch https://k-prompt.ai.studio/api/v1/prompts/{id}         # one listing (~150 KB if it has a thumbnail)
+web_fetch https://k-prompt.ai.studio/api/v1/prompts              # ~325 KB, the whole catalog — fine to fetch whole
+web_fetch https://k-prompt.ai.studio/api/v1/prompts/{id}         # one listing (0.9–55 KB sampled 2026-12-26)
 ```
 
 The list is small enough to fetch in one go, but the whole catalog of Korean copy still crowds a
@@ -126,7 +127,7 @@ curl -s https://k-prompt.ai.studio/api/v1/content/ap-ai-roast-weakness | jq -r '
 python3 scripts/kprompt.py content ap-ai-roast-weakness   # same thing, plain text
 ```
 
-### Worked examples (ids verified 2026-12-19)
+### Worked examples (ids verified 2026-12-26)
 
 | User asks | Look here | What to send |
 | --- | --- | --- |
@@ -157,7 +158,7 @@ They still need to be on the platform: the run button uses their signed-in accou
 
 | Symptom | Meaning / fix |
 | --- | --- |
-| A response is ~150 KB and carries a base64 `imageUrl` | That is a **single-listing** response (`/api/v1/prompts/{id}`) for an id with a thumbnail — the list endpoint no longer embeds images. `kprompt.py show` drops it, and the jq recipes only print the columns you ask for |
+| A response carries a long base64 `data:` value | That is `authorAvatar` (3 list rows embed it; a single-listing response can reach ~55 KB because of it) — thumbnails themselves are `imageUrl` paths. The jq recipes only print the columns you ask for |
 | You need a thumbnail | `imageUrl` is relative: `https://k-prompt.ai.studio` + `/api/v1/prompts/{id}/image` returns `image/jpeg` anonymously |
 | `content` missing in the `/api/v1/prompts/{id}` payload | Normal — the body comes from `/api/v1/content/{id}`, not from the metadata endpoints |
 | `/api/v1/content/{id}` returns 403 | Paid listing. Send the link and price; do not retry with other params or tokens |

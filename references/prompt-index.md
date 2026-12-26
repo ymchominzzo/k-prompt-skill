@@ -1,6 +1,6 @@
 # K-Prompt catalog index (snapshot)
 
-Snapshot of `GET https://k-prompt.ai.studio/api/v1/prompts` — 78 listings, 16 free. The live API is always the source of truth.
+Snapshot of `GET https://k-prompt.ai.studio/api/v1/prompts` — 81 listings, 19 free. The live API is always the source of truth.
 
 Every listing opens at `https://k-prompt.ai.studio/?view=prompts&promptId=<id>`. `FREE` = original text readable and copyable at 0원; a KRW price = one-time purchase (소장); real-time execution is 10P single and 20P text+image.
 
@@ -14,14 +14,20 @@ Every listing opens at `https://k-prompt.ai.studio/?view=prompts&promptId=<id>`.
   `p14` · System Prompt · text · <https://k-prompt.ai.studio/?view=prompts&promptId=p14>
 - **내자아 페르소나 추출 프롬프트** — 대화·게시물·문서에서 장기 메모리를 증거 기반으로 추출하는 프롬프트  
   `prompt_1797608134437_chkj86s1a` · System Prompt · text · <https://k-prompt.ai.studio/?view=prompts&promptId=prompt_1797608134437_chkj86s1a>
+- **숫자까지 검증하는 자료조사 — 근거 없는 숫자에 ⚠ 표시** — 숫자마다 근거 문장을 붙이고, 근거가 없으면 ⚠를 다는 조사 프롬프트. 출처끼리 다른 숫자와 못 찾은 것도 따로 알려 줍니다.  
+  `prompt_1797989323855_qha5wrw5l` · System Prompt · text · <https://k-prompt.ai.studio/?view=prompts&promptId=prompt_1797989323855_qha5wrw5l>
 - **심리상담 및 분석, 행동교정 챗봇용 프롬프트** — 내 감정과 반복되는 행동 패턴을 판단 없이 객관적으로 정리해 주는 비의료 자기 성찰 챗봇 프롬프트입니다. ※ 안내: 본 프롬프트는 의료·임상 심리치료나 정신건강의학적 진단을 대체하지 않는 비의료 …  
   `prompt_1795556872483_gyn9xy8g9` · System Prompt · text · <https://k-prompt.ai.studio/?view=prompts&promptId=prompt_1795556872483_gyn9xy8g9>
+- **자소서 사실 검증 — 증명 안 되는 경력 문장 찾기** — 자기소개서 문장을 내 경력 사실과 하나씩 맞춰 보고, 부풀린 역할·틀린 숫자·근거 없는 성과를 찾아 고칠 문장까지 알려 줍니다.  
+  `prompt_1797990187950_mcsx7zq4i` · System Prompt · text · <https://k-prompt.ai.studio/?view=prompts&promptId=prompt_1797990187950_mcsx7zq4i>
 - **테크니컬 SEO 블로그 자동 생성 및 메타태그 최적화** — 원고 초안만 넣으면 구글 및 네이버 검색 상위 노출(SEO)에 최적화된 마크다운 블로그 글과 H1~H3 구조, JSON-LD 스키마까지 자동 생성합니다.  
   `p10` · System Prompt · text · <https://k-prompt.ai.studio/?view=prompts&promptId=p10>
 - **PPT 기획·스토리라인·품질 검수 SkillPack** — 청중이 얻어야 할 답부터 정하고, 근거·슬라이드 흐름·시각자료를 설계한 뒤 발표자료의 논리와 품질을 점검하는 AI 에이전트 지침입니다. • 대상 사용자: 발표자료를 기획·검토하는 개인, 연구자, …  
   `prompt_1796036770702_76be6c36` · Skill Set · text · <https://k-prompt.ai.studio/?view=prompts&promptId=prompt_1796036770702_76be6c36>
 - **여행플래너** — 원하는 여행스타일에 맞게 스케쥴 만들어줌.  
   `Ppkpl4mxQAikO7i8TdCU` · Skill Set · text · <https://k-prompt.ai.studio/?view=prompts&promptId=Ppkpl4mxQAikO7i8TdCU>
+- **반대 입장 검토자 — AI가 쓴 계획·글의 틀린 곳 찾기** — AI가 써 준 계획서나 글을 붙여넣으면, 다른 AI가 반대 입장에서 계산 오류·근거 없는 단정·빠진 대책을 찾아 고칠 문장까지 알려 줍니다.  
+  `prompt_1797988159247_439ozon3f` · Harness · text · <https://k-prompt.ai.studio/?view=prompts&promptId=prompt_1797988159247_439ozon3f>
 - **🧪 Agent Benchmark v2.1 — AI 에이전트 성능·권한·효율 통합 평가 세트** — 동일 작업 11문항으로 AI 에이전트의 완성도·권한준수·속도·토큰을 같은 기준으로 채점하는 벤치마크 설계서. 승인 대기 채점 규칙, 전 트랙 권한 감시, 메인+서브 합산까지 포함.  
   `prompt_1796490213280_uoap3qglz` · Harness · text · <https://k-prompt.ai.studio/?view=prompts&promptId=prompt_1796490213280_uoap3qglz>
 - **AI가 본 내 영혼의 페르소나 & 초상화 생성기** — 대화의 깊이와 분위기에서 느껴지는 아우라를 초현실주의 시각 메타포로 분석하고, 미드저니/DALL-E용 프롬프트까지 완성합니다.  
@@ -140,8 +146,8 @@ Every listing opens at `https://k-prompt.ai.studio/?view=prompts&promptId=<id>`.
   `prompt_1797076837742_pulgf9fgg` · 3,000원 · text · <https://k-prompt.ai.studio/?view=prompts&promptId=prompt_1797076837742_pulgf9fgg>
 - **[MCP 마켓 올인원] 원격 MCP 서버 7곳 동시 배포·인증·Discovery 100% 팩** — 2026년 12월 실제 게시·통과 사례 기준으로, 이미 만든 원격 MCP 서버를 Official MCP Registry·Glama·awesome PR·디렉터리 4곳에 올리고 SealKeeper 인증  
   `prompt_1797417576749_b136yoglo` · 9,900원 · text · <https://k-prompt.ai.studio/?view=prompts&promptId=prompt_1797417576749_b136yoglo>
-- **[12개 레포 통합 운용] 세계관부터 검수까지** — 12개 공개 레포를 선언→판정→생성→검수 순서로 통합 운용하는 AI 영상 제작 운용법  
-  `prompt_1797643013550_5tqbkcjas` · 40,000원 · text · <https://k-prompt.ai.studio/?view=prompts&promptId=prompt_1797643013550_5tqbkcjas>
+- **[영상/MCP] AI 영상 연출·검수 통합 파이프라인 (film-pipeline-mcp) — 12개 스킬·엔진 허브** — Google Flow 앞단 prepare_shot·pre_gen_check(0원 코드 게이트)와 생성 후 post_gen_check·review_output(파일·블랙프레임·ffprobe·프레임 프  
+  `prompt_1797649749348_55wg2351b` · 40,000원 · text · <https://k-prompt.ai.studio/?view=prompts&promptId=prompt_1797649749348_55wg2351b>
 
 ### Harness (2)
 
