@@ -130,6 +130,43 @@ base64 `data:` URI on 3 rows (~143 KB of characters). A single-listing response
 (`GET /api/v1/prompts/{id}`) sampled 0.9–55 KB on 2026-12-26; its large end is an embedded
 `authorAvatar`, not the thumbnail.
 
+## 한국어 설치 방법과 검색 예시
+
+### 설치
+
+```bash
+# skills CLI (Claude Code, Cursor, Codex, OpenCode 등)
+npx skills add ymchominzzo/k-prompt-skill
+
+# ClawHub / OpenClaw
+clawhub install @ymchominzzo/k-prompt
+```
+
+직접 설치할 때는 이 폴더를 클라이언트의 스킬 디렉터리에 폴더 이름 `k-prompt`로 복사합니다.
+(Claude Code `~/.claude/skills/k-prompt/`, Cursor `~/.cursor/skills/k-prompt/`, 프로젝트 범위 `<repo>/.claude/skills/k-prompt/`)
+
+### 검색 예시
+
+```bash
+python3 scripts/kprompt.py search 여행      # 카탈로그에서 '여행' 검색
+python3 scripts/kprompt.py list --free      # 무료 상품만 나열
+python3 scripts/kprompt.py show Ppkpl4mxQAikO7i8TdCU
+python3 scripts/kprompt.py content ap-ai-roast-weakness    # 무료 상품 원문 출력
+```
+
+### 비용과 API 키
+
+| 동작 | 비용 |
+| --- | --- |
+| 카탈로그 목록 조회·검색, 상품 링크 확인 | **0원**, 로그인·키 불필요 |
+| 무료(FREE) 상품 원문 열람·복사 | **0원** (페이지 또는 `GET /api/v1/content/{id}`) |
+| 유료 상품 원문 소장 | 100원~40,000원 1회 카드 결제 (보통 3,000원) |
+| 플랫폼 엔진에서 1회 실행 | 텍스트 또는 이미지 **10P**, 텍스트+이미지 **20P** (실패 시 0P) |
+
+사이트 안에서의 실행(10P/20P)과 일반 프롬프트에는 **개인 LLM API 키를 등록하지 않아도 됩니다.**
+실행은 구글 로그인과 포인트로 합니다. 다만 일부 외부 연동·전용 상품은 해당 환경의 계정·키·구독이
+필요하며, 카탈로그 JSON의 `requiresOwnApiKey` / `requiresSubscription`에 표시됩니다.
+
 ## Layout
 
 ```
