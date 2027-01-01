@@ -26,7 +26,7 @@ Read the catalog over plain HTTPS. Reading needs **no account, no key, no sign-i
 
 ## Facts you must not get wrong
 
-| What | Reality (<!-- kprompt-date-start -->verified 2026-12-26<!-- kprompt-date-end -->) |
+| What | Reality (<!-- kprompt-date-start -->verified 2027-01-02<!-- kprompt-date-end -->) |
 | --- | --- |
 | Reading the catalog | 0원, anonymous, `GET /api/v1/prompts` |
 | Original text of a **FREE** listing | 0원 — readable, copyable, and served anonymously at `GET /api/v1/content/{id}` (most free listings today; the rest are page-only) |
@@ -55,7 +55,7 @@ K-Prompt's engine.
 There is **no server-side search or pagination**: query strings such as `?q=` are ignored and
 `?limit=`/`?page=` return every row. Filter locally.
 
-The list response is <!-- kprompt-size-start -->**~325 KB for the whole catalog** (324,601 bytes for 81 listings, measured 2026-12-26)<!-- kprompt-size-end -->;
+The list response is <!-- kprompt-size-start -->**~325 KB for the whole catalog** (324,503 bytes for 81 listings, measured 2027-01-02)<!-- kprompt-size-end -->;
 thumbnails are links, not embedded images, but rows now carry `authorAvatar` and 3 rows embed it
 as a base64 `data:` URI (~143 KB of characters), which is what grew the payload. `imageUrl` is a **relative path**
 `/api/v1/prompts/{id}/image` for most thumbnails (a few point at absolute Unsplash URLs) — prepend

@@ -23,7 +23,7 @@ stops inventing prompts it cannot vouch for.
 **81 listings** — **19 free**, **62 paid** (61 with a KRW price, 1 execution-only).
 Paid originals 100원–40,000원 (most common 3,000원).
 Output types: text 64 · image 12 · text_and_image 5 (52 listings carry an explicit `executionSpec`; the rest default to text at 10P).
-Snapshot 2026-12-26 · 324,601 bytes. <!-- kprompt-snapshot:bd5cb3f5;2026-12-26 -->
+Snapshot 2027-01-02 · 324,503 bytes. <!-- kprompt-snapshot:2ac6de95;2027-01-02 -->
 <!-- kprompt-count-end -->
 
 ## What it costs (nothing to read)
@@ -123,7 +123,7 @@ curl -s https://k-prompt.ai.studio/api/v1/prompts \
 
 Every listing opens at `https://k-prompt.ai.studio/?view=prompts&promptId={id}`.
 
-The list payload is <!-- kprompt-size-start -->about 325 KB for the whole catalog (324,601 bytes for 81 listings on 2026-12-26)<!-- kprompt-size-end -->:
+The list payload is <!-- kprompt-size-start -->about 325 KB for the whole catalog (324,503 bytes for 81 listings on 2027-01-02)<!-- kprompt-size-end -->:
 thumbnails arrive as an `imageUrl` path (`/api/v1/prompts/{id}/image`, so prefix
 `https://k-prompt.ai.studio`), not as embedded base64 — the growth is `authorAvatar`, embedded as a
 base64 `data:` URI on 3 rows (~143 KB of characters). A single-listing response

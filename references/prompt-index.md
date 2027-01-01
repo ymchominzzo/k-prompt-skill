@@ -111,7 +111,7 @@ Every listing opens at `https://k-prompt.ai.studio/?view=prompts&promptId=<id>`.
   `prompt_1796608413257_2gbv06frv` · 10,000원 · text_and_image · <https://k-prompt.ai.studio/?view=prompts&promptId=prompt_1796608413257_2gbv06frv>
 - **이야기 설계실 — 소설 창작 코치** — 소설의 기획부터 장면 설계와 원고 피드백까지 작가의 다음 선택을 돕는 텍스트 코치. 대표 이미지는 별도 제작한 콘셉트 미리보기이며 K-Prompt 실행 결과가 아닙니다.  
   `prompt_1796608332835_uydc48yd2` · 10,000원 · text · <https://k-prompt.ai.studio/?view=prompts&promptId=prompt_1796608332835_uydc48yd2>
-- **(ai글쓰기검사기능포함) 교사용 공정한 글쓰기 예비 검토 | 근거·대안·면담 질문** — 학생 글의 관찰 가능한 특징과 대안 설명을 정리해 공정한 글쓰기 피드백과 비난 없는 면담 준비를 돕습니다.  
+- **교사용 공정한 글쓰기 예비 검토 | 근거·대안·면담 질문** — 학생 글의 관찰 가능한 특징과 대안 설명을 정리해 공정한 글쓰기 피드백과 비난 없는 면담 준비를 돕습니다.  
   `prompt_1795819454496_qp4n5e7on` · 19,900원 · text · <https://k-prompt.ai.studio/?view=prompts&promptId=prompt_1795819454496_qp4n5e7on>
 
 ### Skill Set (16)
