@@ -1,5 +1,6 @@
 # k-prompt — an Agent Skill for the K-Prompt marketplace
 
+[![Listed on mcpservers.org](https://mcpservers.org/badge.svg)](https://mcpservers.org/servers/ymchominzzo/k-prompt-skill)
 [![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-ymchominzzo-k-prompt-skill-42313067/badge.svg)](https://www.tensorblock.co/mcp/servers/github-ymchominzzo-k-prompt-skill-42313067)
 
 An [Agent Skill](https://skills.sh) that lets any coding agent (Claude Code, Cursor, Codex,
